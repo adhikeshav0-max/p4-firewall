@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>P4 Firewall SOC Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🛡️ P4 Firewall SOC Console</h1>
+
+<div class="grid">
+
+    <!-- System -->
+    <div class="card">
+        <h2>System</h2>
+        <p>Switch: <span class="status-ok">ONLINE</span></p>
+        <p>Mode: Stateless ACL</p>
+        <p>Table Size: 1024</p>
+    </div>
+
+    <!-- Topology -->
+    <div class="card">
+        <h2>Topology</h2>
+        <p>h1 → 10.0.0.1</p>
+        <p>h2 → 10.0.0.2</p>
+        <p>h3 → 10.0.0.3</p>
+    </div>
+
+    <!-- Policy -->
+    <div class="card">
+        <h2>Policy</h2>
+        <p>Block IP: 10.0.0.2</p>
+        <p>Block HTTP: 80</p>
+        <p>Allow SSH: 22</p>
+    </div>
+
+    <!-- Active Rules -->
+    <div class="card wide">
+        <h2>Active Rules</h2>
+        <table>
+            <tr>
+                <th>Source IP</th>
+                <th>Port</th>
+                <th>Action</th>
+            </tr>
+            <tr>
+                <td>10.0.0.2</td>
+                <td>*</td>
+                <td>DROP</td>
+            </tr>
+            <tr>
+                <td>*</td>
+                <td>80</td>
+                <td>DROP</td>
+            </tr>
+            <tr>
+                <td>*</td>
+                <td>22</td>
+                <td>FORWARD</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Controls -->
+    <div class="card">
+        <h2>Block IP</h2>
+        <form action="/drop_ip" method="post">
+            <input type="text" name="ip" placeholder="10.0.0.X">
+            <button>Apply</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Block Port</h2>
+        <form action="/drop_port" method="post">
+            <input type="number" name="port" placeholder="80">
+            <button>Apply</button>
+        </form>
+    </div>
+
+    <div class="card danger">
+        <h2>Reset</h2>
+        <form action="/clear" method="post">
+            <button>Clear Rules</button>
+        </form>
+    </div>
+
+    <!-- Logs -->
+    <div class="card wide">
+        <h2>Firewall Events</h2>
+        <pre>
+
+
+[INFO] Firewall started
+[DROP] 10.0.0.2 blocked
+[DROP] Port 80 blocked
+[ALLOW] SSH allowed </pre> </div>
+
+
+</div>
+
+</div>
+
+</body>
+</html>
+

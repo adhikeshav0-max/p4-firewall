@@ -1,0 +1,94 @@
+body {
+font-family: "Segoe UI", Arial, sans-serif;
+background: #780606;
+color: #e6edf3;
+margin: 0;
+}
+
+h1, h2 {
+margin-top: 0;
+}
+
+.container {
+width: 95%;
+margin: 20px auto;
+}
+
+.grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 20px;
+}
+
+.card {
+background: #111821;
+border: 1px solid #1f2a37;
+border-radius: 12px;
+padding: 20px;
+box-shadow: 0 0 10px rgba(0,255,200,0.05);
+}
+
+.wide {
+grid-column: span 3;
+}
+
+.status-ok {
+color: #00ffa6;
+}
+
+.status-warn {
+color: #ffcc00;
+}
+
+.status-bad {
+color: #ff4d4d;
+}
+
+button {
+padding: 10px 16px;
+background: #00bcd4;
+border: none;
+color: black;
+border-radius: 6px;
+cursor: pointer;
+font-weight: bold;
+}
+
+button:hover {
+background: #00e5ff;
+}
+
+.danger button {
+background: #ff4d4d;
+color: white;
+}
+
+input {
+padding: 10px;
+width: 100%;
+background: #0b0f14;
+border: 1px solid #1f2a37;
+color: white;
+border-radius: 6px;
+margin-bottom: 10px;
+}
+
+table {
+width: 100%;
+border-collapse: collapse;
+font-size: 14px;
+}
+
+th, td {
+padding: 10px;
+border-bottom: 1px solid #1f2a37;
+}
+
+pre {
+background: #0b0f14;
+padding: 15px;
+border-radius: 8px;
+overflow-x: auto;
+color: #00ffa6;
+}
+
